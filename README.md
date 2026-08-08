@@ -1,4 +1,4 @@
-# nVampeta
+# Tchuru
 
 Extensão de **personalização visual** para navegadores baseados em Chromium. Aplica
 efeitos visuais e sonoros nas páginas — pensada para pregar peças (de forma inofensiva)

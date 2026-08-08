@@ -1,4 +1,4 @@
-// nVampeta - options (armazenamento 100% local via chrome.storage.local)
+// Tchuru - options (armazenamento 100% local via chrome.storage.local)
 const DEFAULTS = {
     enabled: true,
     intensity: 50,

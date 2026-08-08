@@ -1,11 +1,11 @@
-// nVampeta - content script (sem jQuery, MV3)
+// Tchuru - content script (sem jQuery, MV3)
 // Tudo roda localmente. Nenhuma requisicao a servidor externo, nenhum dado coletado.
 (function () {
     'use strict';
 
     // Evita rodar duas vezes na mesma pagina
-    if (window.__nVampetaLoaded) return;
-    window.__nVampetaLoaded = true;
+    if (window.__TchuruLoaded) return;
+    window.__TchuruLoaded = true;
 
     const IMGS = [
         chrome.runtime.getURL('imgs/vTRZfOC.jpg'),
@@ -27,7 +27,7 @@
         friendName: 'Alberto'
     };
 
-    const nVampeta = {
+    const Tchuru = {
         cfg: DEFAULTS,
         timers: [],
         rafId: null,
@@ -58,18 +58,18 @@
 
         // ---------- 2. BLUR ALEATORIO ----------
         injectBlurStyle: function () {
-            if (document.getElementById('nvampeta-blur-style')) return;
+            if (document.getElementById('tchuru-blur-style')) return;
             const st = document.createElement('style');
-            st.id = 'nvampeta-blur-style';
-            st.textContent = '.nvampeta-blur{filter:blur(2.2px)!important;transition:filter .4s ease;}';
+            st.id = 'tchuru-blur-style';
+            st.textContent = '.tchuru-blur{filter:blur(2.2px)!important;transition:filter .4s ease;}';
             (document.head || document.documentElement).appendChild(st);
         },
         applyBlur: function (root) {
             const prob = 0.03 * this.f();
-            const ps = (root || document).querySelectorAll('p:not([data-nv-blur])');
+            const ps = (root || document).querySelectorAll('p:not([data-tc-blur])');
             ps.forEach((p) => {
-                p.setAttribute('data-nv-blur', '1');
-                if (Math.random() < prob) p.classList.add('nvampeta-blur');
+                p.setAttribute('data-tc-blur', '1');
+                if (Math.random() < prob) p.classList.add('tchuru-blur');
             });
         },
 
@@ -104,23 +104,23 @@
 
         // ---------- 4. DELAY FAKE DE "CARREGANDO" ----------
         injectSpinnerStyle: function () {
-            if (document.getElementById('nvampeta-spin-style')) return;
+            if (document.getElementById('tchuru-spin-style')) return;
             const st = document.createElement('style');
-            st.id = 'nvampeta-spin-style';
+            st.id = 'tchuru-spin-style';
             st.textContent =
-                '.nvampeta-overlay{position:fixed;inset:0;background:rgba(255,255,255,.92);' +
+                '.tchuru-overlay{position:fixed;inset:0;background:rgba(255,255,255,.92);' +
                 'z-index:2147483646;display:flex;align-items:center;justify-content:center;}' +
-                '.nvampeta-spinner{width:52px;height:52px;border:5px solid #ccc;border-top-color:#333;' +
-                'border-radius:50%;animation:nvspin .8s linear infinite;}' +
-                '@keyframes nvspin{to{transform:rotate(360deg);}}';
+                '.tchuru-spinner{width:52px;height:52px;border:5px solid #ccc;border-top-color:#333;' +
+                'border-radius:50%;animation:tcspin .8s linear infinite;}' +
+                '@keyframes tcspin{to{transform:rotate(360deg);}}';
             (document.head || document.documentElement).appendChild(st);
         },
         showFakeLoading: function () {
             if (!document.body) return;
             const ov = document.createElement('div');
-            ov.className = 'nvampeta-overlay';
+            ov.className = 'tchuru-overlay';
             const sp = document.createElement('div');
-            sp.className = 'nvampeta-spinner';
+            sp.className = 'tchuru-spinner';
             ov.appendChild(sp);
             document.body.appendChild(ov);
             setTimeout(() => ov.remove(), 5000);
@@ -184,10 +184,10 @@
 
         // ---------- 7. TROCA DE IMAGENS ----------
         processImage: function (img) {
-            if (img.getAttribute('data-vampeta-processed')) return;
+            if (img.getAttribute('data-tchuru-processed')) return;
             if (img.src && img.src.startsWith('data:')) return;
             if (IMGS.includes(img.src)) return;
-            img.setAttribute('data-vampeta-processed', 'true');
+            img.setAttribute('data-tchuru-processed', 'true');
             const replace = () => {
                 const rect = img.getBoundingClientRect();
                 const w = img.offsetWidth || img.naturalWidth || rect.width;
@@ -208,8 +208,8 @@
             else img.addEventListener('load', replace, { once: true });
         },
         processPicture: function (pic) {
-            if (pic.getAttribute('data-vampeta-processed')) return;
-            pic.setAttribute('data-vampeta-processed', 'true');
+            if (pic.getAttribute('data-tchuru-processed')) return;
+            pic.setAttribute('data-tchuru-processed', 'true');
             pic.querySelectorAll('source').forEach((s) => {
                 if (s.srcset && !s.srcset.startsWith('data:')) {
                     s.srcset = IMGS[Math.floor(Math.random() * IMGS.length)];
@@ -219,8 +219,8 @@
             if (img) this.processImage(img);
         },
         applyImages: function (root) {
-            (root || document).querySelectorAll('picture:not([data-vampeta-processed])').forEach((p) => this.processPicture(p));
-            (root || document).querySelectorAll('img:not([data-vampeta-processed])').forEach((i) => this.processImage(i));
+            (root || document).querySelectorAll('picture:not([data-tchuru-processed])').forEach((p) => this.processPicture(p));
+            (root || document).querySelectorAll('img:not([data-tchuru-processed])').forEach((i) => this.processImage(i));
         },
 
         // ---------- OBSERVADOR DE CONTEUDO NOVO ----------
@@ -263,8 +263,8 @@
 
     // Le a config local e inicia
     chrome.storage.local.get(DEFAULTS, (cfg) => {
-        nVampeta.cfg = Object.assign({}, DEFAULTS, cfg);
-        const start = () => nVampeta.init();
+        Tchuru.cfg = Object.assign({}, DEFAULTS, cfg);
+        const start = () => Tchuru.init();
         if (document.body) start();
         else document.addEventListener('DOMContentLoaded', start);
     });

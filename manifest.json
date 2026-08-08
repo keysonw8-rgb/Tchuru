@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "nVampeta",
+  "name": "Tchuru",
   "version": "1.0.0",
   "description": "Personalizacao visual das paginas. Configuracoes salvas localmente; nada e enviado para servidores externos.",
   "permissions": ["storage"],

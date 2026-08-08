@@ -1,8 +1,8 @@
-# Política de Privacidade — nVampeta
+# Política de Privacidade — Tchuru
 
 **Última atualização:** 07/08/2026
 
-Esta política descreve como a extensão **nVampeta** trata os dados do utilizador.
+Esta política descreve como a extensão **Tchuru** trata os dados do utilizador.
 
 ## Resumo
 
