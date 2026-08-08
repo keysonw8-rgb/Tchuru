@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <title>nVampeta - Configuracoes</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; max-width: 460px; margin: 24px auto; padding: 0 16px; color: #222; }
+    h1 { font-size: 20px; margin-bottom: 4px; }
+    p.sub { color: #666; margin-top: 0; font-size: 13px; }
+    .row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid #eee; }
+    .row label { font-size: 15px; }
+    .master { background: #f6f6f6; border-radius: 10px; padding: 8px 12px; margin-bottom: 12px; border-bottom: none; }
+    input[type="range"] { width: 160px; }
+    input[type="number"], input[type="text"] { width: 90px; padding: 4px 6px; }
+    input[type="text"] { width: 160px; }
+    .val { font-size: 13px; color: #555; min-width: 34px; text-align: right; }
+    .note { font-size: 12px; color: #888; margin-top: 14px; line-height: 1.5; }
+    .kill { margin-top: 16px; width: 100%; padding: 10px; background: #c0392b; color: #fff; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h1>nVampeta</h1>
+  <p class="sub">Tudo e salvo localmente no dispositivo. Ao alterar, as abas abertas recarregam para aplicar.</p>
+
+  <div class="row master">
+    <label for="enabled"><strong>Extensao ativada</strong></label>
+    <input type="checkbox" id="enabled">
+  </div>
+
+  <div class="row"><label for="rotation">Rotacao lenta da pagina</label><input type="checkbox" id="rotation"></div>
+  <div class="row"><label for="blur">Blur aleatorio nos paragrafos</label><input type="checkbox" id="blur"></div>
+  <div class="row"><label for="audio">Audio ocasional</label><input type="checkbox" id="audio"></div>
+  <div class="row"><label for="fakeLoading">Delay fake de carregando</label><input type="checkbox" id="fakeLoading"></div>
+  <div class="row"><label for="drunkScroll">Scroll bebado</label><input type="checkbox" id="drunkScroll"></div>
+  <div class="row"><label for="nameSwap">Trocar palavras pelo nome</label><input type="checkbox" id="nameSwap"></div>
+  <div class="row"><label for="imageSwap">Trocar imagens</label><input type="checkbox" id="imageSwap"></div>
+
+  <div class="row"><label for="friendName">Nome do amigo</label><input type="text" id="friendName"></div>
+  <div class="row"><label for="audioIntervalMin">Intervalo do audio (min)</label><input type="number" id="audioIntervalMin" min="1" step="1"></div>
+  <div class="row">
+    <label for="intensity">Intensidade do caos</label>
+    <span><input type="range" id="intensity" min="0" max="100" step="5"> <span class="val" id="intensityVal">50</span></span>
+  </div>
+
+  <button class="kill" id="kill">Desligar tudo agora</button>
+
+  <p class="note">
+    Privacidade: esta extensao nao coleta dados pessoais, nao acessa historico,
+    cookies ou formularios, e nao envia nada para servidores externos. As imagens e o
+    audio ficam embutidos na propria extensao.
+  </p>
+
+  <script src="options.js"></script>
+</body>
+</html>

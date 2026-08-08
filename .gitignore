@@ -1,0 +1,14 @@
+# Pacote gerado para upload na Web Store
+*.zip
+*.crx
+*.pem
+
+# Lixo de SO
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
